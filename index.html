@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trunk Road Marathon | Certificate Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #c2410c 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="hero-gradient text-white py-16 px-6 text-center shadow-lg">
+        <h1 class="text-5xl font-extrabold tracking-tight mb-4">TRUNK ROAD MARATHON 2026</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto">Congratulations to all finishers! Enter your details below to claim your official Finisher Certificate.</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto -mt-10 p-6">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Get Your Certificate</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">BIB Number</label>
+                            <input type="text" id="bibNo" placeholder="e.g. 5012" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="fullName" placeholder="As it should appear" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:outline-none transition">
+                        </div>
+                        <button onclick="generateCertificate()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-lg shadow-lg transform hover:-translate-y-1 transition duration-200 uppercase tracking-wider">
+                            Download Certificate
+                        </button>
+                    </div>
+                    <p id="errorMsg" class="mt-4 text-red-500 text-sm hidden">Please enter both your BIB and Name.</p>
+                </div>
+
+                <div class="hidden md:flex flex-col items-center justify-center border-l border-gray-100 pl-8">
+                    <div class="w-64 h-44 bg-gray-200 rounded shadow-inner border-4 border-white flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                        <span class="text-gray-400 font-bold text-xs uppercase">Certificate Preview</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-4 text-center italic">High-quality PDF will be generated instantly.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-10 text-gray-500 text-sm">
+        <p>© 2026 Trunk Road Marathon | Organized by Rabindra Path Bhaban Academy</p>
+    </footer>
+
+    <script>
+        async function generateCertificate() {
+            const { jsPDF } = window.jspdf;
+            const bib = document.getElementById('bibNo').value;
+            const name = document.getElementById('fullName').value;
+            const error = document.getElementById('errorMsg');
+
+            if (!bib || !name) {
+                error.classList.remove('hidden');
+                return;
+            }
+            error.classList.add('hidden');
+
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'px',
+                format: [800, 600]
+            });
+
+            // 1. Background Design
+            doc.setFillColor(30, 58, 138); // Navy Blue
+            doc.rect(0, 0, 800, 40, 'F');
+            doc.setFillColor(194, 65, 12); // Orange
+            doc.rect(0, 560, 800, 40, 'F');
+
+            // 2. Border
+            doc.setLineWidth(2);
+            doc.setDrawColor(200, 200, 200);
+            doc.rect(20, 20, 760, 560);
+
+            // 3. Text Content
+            doc.setTextColor(30, 58, 138);
+            doc.setFontSize(40);
+            doc.setFont("helvetica", "bold");
+            doc.text("CERTIFICATE OF COMPLETION", 400, 150, { align: "center" });
+
+            doc.setTextColor(100, 100, 100);
+            doc.setFontSize(20);
+            doc.setFont("helvetica", "normal");
+            doc.text("This is to certify that", 400, 210, { align: "center" });
+
+            // Name
+            doc.setTextColor(194, 65, 12);
+            doc.setFontSize(50);
+            doc.setFont("helvetica", "bold");
+            doc.text(name.toUpperCase(), 400, 280, { align: "center" });
+
+            // Achievement
+            doc.setTextColor(80, 80, 80);
+            doc.setFontSize(18);
+            doc.setFont("helvetica", "normal");
+            doc.text(`BIB NO: ${bib} successfully completed the`, 400, 340, { align: "center" });
+            
+            doc.setTextColor(30, 58, 138);
+            doc.setFontSize(24);
+            doc.setFont("helvetica", "bold");
+            doc.text("TRUNK ROAD MARATHON 2026", 400, 380, { align: "center" });
+
+            // Footer Details
+            doc.setTextColor(150, 150, 150);
+            doc.setFontSize(14);
+            doc.text("January 11, 2026 | Kolkata", 400, 430, { align: "center" });
+
+            // Save PDF
+            doc.save(`Marathon_Certificate_${bib}.pdf`);
+        }
+    </script>
+</body>
+</html>
